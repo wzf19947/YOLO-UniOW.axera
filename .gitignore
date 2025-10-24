@@ -1,0 +1,10 @@
+embeddings/
+tokens/
+*.onnx
+*.tar.gz
+*.tar
+*.npy
+*.npz
+*.bin
+*.pth
+*.axmodel

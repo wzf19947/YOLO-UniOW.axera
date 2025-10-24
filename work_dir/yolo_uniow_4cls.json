@@ -1,0 +1,51 @@
+{
+  "input": "./yolo_uniow_s.onnx",
+  "output_dir": "./yolo_uniow_s",
+  "output_name": "yolo_uniow_s_npu3_u16.axmodel",  
+  "model_type": "ONNX",
+  "npu_mode": "NPU3",
+  "quant": {
+    "input_configs": [
+      {
+        "tensor_name": "images",
+        "calibration_dataset": "./coco100.tar.gz",
+        "calibration_size": 32,
+        "calibration_mean": [0, 0, 0],
+        "calibration_std": [255.0, 255.0, 255.0]
+      },
+      {
+        "tensor_name": "text_features",
+        "calibration_dataset": "./yolo_uniow_calib_feat_data.tar",
+        "calibration_size": 20,
+        "calibration_format": "Numpy"
+      }
+    ],
+    "calibration_method": "MinMax",
+    "precision_analysis": true,
+    "precision_analysis_method": "EndToEnd",
+    "transformer_opt_level": 1,
+    "layer_configs": [
+      {
+        "start_tensor_names": ["DEFAULT"],
+        "end_tensor_names": ["DEFAULT"],
+        "data_type": "U16"
+      }
+    ]
+  },
+  "input_processors": [
+    {
+      "tensor_name": "images",
+      "tensor_format": "RGB",
+      "src_format": "RGB",
+      "src_dtype": "U8",
+      "src_layout": "NHWC"
+    },
+    {
+      "tensor_name": "text_features",
+      "src_dtype": "FP32"
+    }
+  ],
+  "compiler": {
+    "check": 2
+  }
+}
